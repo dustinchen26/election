@@ -66,16 +66,16 @@
       <h1 class="font-black text-base sm:text-lg tracking-tight">台灣九合一大選 中選會開票與政黨總得票統計</h1>
     </div>
     <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
-      <span id="header-seat-kmt" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1e56a0] text-white">國民黨 12席</span>
-      <span id="header-seat-dpp" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1b8a4b] text-white">民進黨 9席</span>
+      <span id="header-seat-kmt" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1e56a0] text-white">國民黨 11席</span>
+      <span id="header-seat-dpp" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1b8a4b] text-white">民進黨 10席</span>
       <span id="header-seat-ind" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#5c6672] text-white">無黨籍 1席</span>
-      <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">中選會更新：11/28 21:37</span>
+      <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">中選會更新：11/28 21:58~22:01</span>
     </div>
   </header>
 
   <main class="max-w-[1540px] mx-auto p-2.5 space-y-2.5">
 
-    <!-- 基準人口與選舉人對照條 + 全台政黨總得票數統計 -->
+    <!-- 全台政黨總得票數統計 -->
     <section class="bg-white rounded-lg border border-slate-300 p-2.5 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 mb-2 border-b border-slate-200">
         <div class="flex flex-wrap items-center gap-2">
@@ -83,7 +83,7 @@
           <span id="grand-total-votes" class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs sm:text-sm font-black tabular-nums">全台首長開票合計：計算中...</span>
           <span id="turnout-est" class="px-2 py-0.5 rounded bg-amber-100 text-amber-950 text-xs sm:text-sm font-extrabold tabular-nums">佔縣市長選舉人(19,576,028)：計算中...</span>
         </div>
-        <span class="text-xs font-bold text-slate-600">來源：中央選舉委員會計票查詢（11/28 21:37 已更新 8 縣市，其餘縣市沿用前次資料）</span>
+        <span class="text-xs font-bold text-slate-600">來源：中央選舉委員會計票查詢（11/28 21:58~22:01 全台 22 縣市完整更新）</span>
       </div>
 
       <!-- 總得票比例橫條圖 -->
@@ -95,7 +95,7 @@
 
     <!-- 上半部：左側地圖 + 右側重點縣市快速得票對比卡 -->
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-2.5 items-stretch">
-      
+
       <!-- 左側：台灣地圖 + 外部大字直接標註主要縣市票數 (5欄) -->
       <div class="xl:col-span-5 bg-white rounded-lg border border-slate-300 p-2.5 flex flex-col justify-between shadow-sm">
         <div class="flex items-center justify-between border-b border-slate-200 pb-1.5 mb-1.5">
@@ -181,24 +181,24 @@
               <line x1="325" y1="485" x2="292" y2="488" />
             </g>
 
-            <!-- 右上標註文字（中選會 11/28 21:37 最新票數） -->
-            <text x="586" y="30" class="map-callout" fill="#1e56a0">台北｜蔣 780,000</text>
-            <text x="586" y="44" class="map-callout" fill="#475569">沈 663,157 (+8.0%)</text>
+            <!-- 標註文字（中選會 11/28 21:58~22:01 最新票數） -->
+            <text x="586" y="30" class="map-callout" fill="#1e56a0">台北｜蔣 780,883</text>
+            <text x="586" y="44" class="map-callout" fill="#475569">沈 664,091 (+8.0%)</text>
 
-            <text x="586" y="72" class="map-callout" fill="#1e56a0">新北｜李 1,111,226</text>
-            <text x="586" y="86" class="map-callout" fill="#475569">蘇 1,046,882 (+3.0%)</text>
+            <text x="586" y="72" class="map-callout" fill="#1e56a0">新北｜李 1,120,054</text>
+            <text x="586" y="86" class="map-callout" fill="#475569">蘇 1,054,966 (+3.0%)</text>
 
             <text x="288" y="84" text-anchor="end" class="map-callout" fill="#1e56a0">桃園｜張善政 647,498 (勝黃 515,453)</text>
             <text x="288" y="118" text-anchor="end" class="map-callout" fill="#475569">竹市｜高虹安 129,159 (勝莊 89,261)</text>
-            <text x="288" y="133" text-anchor="end" class="map-callout" fill="#1b8a4b">竹縣｜鄭朝方 139,480 (勝徐 103,838)</text>
-            <text x="288" y="168" text-anchor="end" class="map-callout" fill="#1e56a0">苗栗｜鍾東錦 172,883 (勝陳 104,676)</text>
+            <text x="288" y="133" text-anchor="end" class="map-callout" fill="#1b8a4b">竹縣｜鄭朝方 153,341 (勝徐 112,043)</text>
+            <text x="288" y="168" text-anchor="end" class="map-callout" fill="#1e56a0">苗栗｜鍾東錦 176,539 (勝陳 107,174)</text>
             <text x="288" y="212" text-anchor="end" class="map-callout" fill="#1b8a4b">台中｜何欣純 776,311 (勝江 741,230)</text>
-            <text x="288" y="270" text-anchor="end" class="map-callout" fill="#1b8a4b">彰化｜陳素月 278,620 (勝魏 245,441)</text>
-            <text x="288" y="324" text-anchor="end" class="map-callout" fill="#1e56a0">雲林｜張嘉郡 169,694 (勝劉 169,062)</text>
+            <text x="288" y="270" text-anchor="end" class="map-callout" fill="#1b8a4b">彰化｜陳素月 290,227 (勝魏 255,518)</text>
+            <text x="288" y="324" text-anchor="end" class="map-callout" fill="#1b8a4b">雲林｜劉建國 175,066 (勝張 175,020)</text>
             <text x="288" y="368" text-anchor="end" class="map-callout" fill="#1b8a4b">嘉市｜王美惠 69,815 (勝張 55,364)</text>
-            <text x="288" y="383" text-anchor="end" class="map-callout" fill="#1b8a4b">嘉縣｜蔡易餘 144,595 (勝吳 113,888)</text>
+            <text x="288" y="383" text-anchor="end" class="map-callout" fill="#1b8a4b">嘉縣｜蔡易餘 148,211 (勝吳 117,065)</text>
             <text x="288" y="432" text-anchor="end" class="map-callout" fill="#1b8a4b">台南｜陳亭妃 521,419 (勝謝 444,098)</text>
-            <text x="288" y="488" text-anchor="end" class="map-callout" fill="#1b8a4b">高雄｜賴瑞隆 774,882 (勝柯 670,728)</text>
+            <text x="288" y="488" text-anchor="end" class="map-callout" fill="#1b8a4b">高雄｜賴瑞隆 774,746 (勝柯 670,319)</text>
           </svg>
         </div>
       </div>
@@ -206,7 +206,7 @@
       <!-- 右側：指定重點大縣市並列得票總覽卡 (7欄) -->
       <div class="xl:col-span-7 bg-white rounded-lg border border-slate-300 p-2.5 flex flex-col justify-between shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-200 pb-1.5 mb-2">
-          <span class="font-black text-sm text-slate-900">指定重點大縣市得票速覽（由北至南・中選會 11/28 21:37 最新開票）</span>
+          <span class="font-black text-sm text-slate-900">指定重點大縣市得票速覽（由北至南・中選會 11/28 21:58~22:01 最新開票）</span>
           <span class="text-xs text-slate-600 font-bold">藍底：國民黨｜綠底：民進黨｜灰底：無黨籍</span>
         </div>
 
@@ -268,33 +268,33 @@
 
     const ELECTION_DATA = [
       {
-        name: '台北市', isKey: true, status: '1787/1790 (11/28 21:37)',
+        name: '台北市', isKey: true, status: '1789/1790 (11/28 21:58)',
         candidates: [
-          { no: 1, name: '郭璽', party: 'OTH', partyName: '台灣麻將最大黨', votes: 2539 },
-          { no: 2, name: '林志成', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 1031 },
-          { no: 3, name: '沈伯洋', party: 'DPP', partyName: '民主進步黨', votes: 663157 },
-          { no: 4, name: '蕭文乾', party: 'OTH', partyName: '臺灣SoR無法黨', votes: 2010 },
-          { no: 5, name: '蔣萬安', party: 'KMT', partyName: '中國國民黨', votes: 780000 },
-          { no: 6, name: '唐新民', party: 'OTH', partyName: '三勢團結促進聯盟', votes: 2901 }
+          { no: 1, name: '郭璽', party: 'OTH', partyName: '台灣麻將最大黨', votes: 2545 },
+          { no: 2, name: '林志成', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 1034 },
+          { no: 3, name: '沈伯洋', party: 'DPP', partyName: '民主進步黨', votes: 664091 },
+          { no: 4, name: '蕭文乾', party: 'OTH', partyName: '臺灣SoR無法黨', votes: 2016 },
+          { no: 5, name: '蔣萬安', party: 'KMT', partyName: '中國國民黨', votes: 780883 },
+          { no: 6, name: '唐新民', party: 'OTH', partyName: '三勢團結促進聯盟', votes: 2905 }
         ]
       },
       {
-        name: '新北市', isKey: true, status: '2711/2728 (11/28 21:37)',
+        name: '新北市', isKey: true, status: '2727/2728 (11/28 21:59)',
         candidates: [
-          { no: 1, name: '蘇巧慧', party: 'DPP', partyName: '民主進步黨', votes: 1046882 },
-          { no: 2, name: '蘇輝湟', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 11735 },
-          { no: 3, name: '李四川', party: 'KMT', partyName: '中國國民黨', votes: 1111226 }
+          { no: 1, name: '蘇巧慧', party: 'DPP', partyName: '民主進步黨', votes: 1054966 },
+          { no: 2, name: '蘇輝湟', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 11825 },
+          { no: 3, name: '李四川', party: 'KMT', partyName: '中國國民黨', votes: 1120054 }
         ]
       },
       {
-        name: '桃園市', isKey: true, status: '1479/1479 (11/28 21:37)',
+        name: '桃園市', isKey: true, status: '1479/1479 (11/28 21:59)',
         candidates: [
           { no: 1, name: '黃世杰', party: 'DPP', partyName: '民主進步黨', votes: 515453 },
           { no: 2, name: '張善政', party: 'KMT', partyName: '中國國民黨', votes: 647498 }
         ]
       },
       {
-        name: '新竹市', isKey: true, status: '359/359 (11/28 21:37)',
+        name: '新竹市', isKey: true, status: '359/359 (11/28 22:01)',
         candidates: [
           { no: 1, name: '高虹安', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 129159 },
           { no: 2, name: '何志勇', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 6422 },
@@ -302,22 +302,22 @@
         ]
       },
       {
-        name: '新竹縣', isKey: true, status: '418/492 (11/28 21:37)',
+        name: '新竹縣', isKey: true, status: '448/492 (11/28 21:59)',
         candidates: [
-          { no: 1, name: '鄭朝方', party: 'DPP', partyName: '民主進步黨', votes: 139480 },
-          { no: 2, name: '徐欣瑩', party: 'KMT', partyName: '中國國民黨', votes: 103838 },
-          { no: 3, name: '朱定瑀', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 5619 }
+          { no: 1, name: '鄭朝方', party: 'DPP', partyName: '民主進步黨', votes: 153341 },
+          { no: 2, name: '徐欣瑩', party: 'KMT', partyName: '中國國民黨', votes: 112043 },
+          { no: 3, name: '朱定瑀', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 6108 }
         ]
       },
       {
-        name: '苗栗縣', isKey: true, status: '既有資料',
+        name: '苗栗縣', isKey: true, status: '507/508 (11/28 21:59)',
         candidates: [
-          { no: 2, name: '鍾東錦', party: 'KMT', partyName: '中國國民黨', votes: 172883 },
-          { no: 1, name: '陳品安', party: 'DPP', partyName: '民主進步黨', votes: 104676 }
+          { no: 1, name: '陳品安', party: 'DPP', partyName: '民主進步黨', votes: 107174 },
+          { no: 2, name: '鍾東錦', party: 'KMT', partyName: '中國國民黨', votes: 176539 }
         ]
       },
       {
-        name: '台中市', isKey: true, status: '1980/1980 (11/28 21:37)',
+        name: '台中市', isKey: true, status: '1980/1980 (11/28 21:59)',
         candidates: [
           { no: 1, name: '何欣純', party: 'DPP', partyName: '民主進步黨', votes: 776311 },
           { no: 2, name: '洪麗華', party: 'OTH', partyName: '司法正義黨', votes: 14113 },
@@ -325,38 +325,42 @@
         ]
       },
       {
-        name: '彰化縣', isKey: true, status: '既有資料',
+        name: '彰化縣', isKey: true, status: '1047/1087 (11/28 22:00)',
         candidates: [
-          { no: 1, name: '陳素月', party: 'DPP', partyName: '民主進步黨', votes: 278620 },
-          { no: 2, name: '魏平政', party: 'KMT', partyName: '中國國民黨', votes: 245441 },
-          { no: 3, name: '邱建富', party: 'IND', partyName: '無黨籍', votes: 65103 }
+          { no: 1, name: '陳素月', party: 'DPP', partyName: '民主進步黨', votes: 290227 },
+          { no: 2, name: '魏平政', party: 'KMT', partyName: '中國國民黨', votes: 255518 },
+          { no: 3, name: '邱建富', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 69991 },
+          { no: 4, name: '陳重嘉', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 8508 }
         ]
       },
       {
-        name: '雲林縣', isKey: true, status: '既有資料',
+        name: '雲林縣', isKey: true, status: '630/638 (11/28 22:00)',
         candidates: [
-          { no: 2, name: '張嘉郡', party: 'KMT', partyName: '中國國民黨', votes: 169694 },
-          { no: 3, name: '劉建國', party: 'DPP', partyName: '民主進步黨', votes: 169062 },
-          { no: 1, name: '吳炳輝', party: 'IND', partyName: '無黨籍', votes: 2967 }
+          { no: 1, name: '吳炳輝', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 3046 },
+          { no: 2, name: '張嘉郡', party: 'KMT', partyName: '中國國民黨', votes: 175020 },
+          { no: 3, name: '劉建國', party: 'DPP', partyName: '民主進步黨', votes: 175066 },
+          { no: 4, name: '林佳瑜', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 2774 }
         ]
       },
       {
-        name: '嘉義市', isKey: true, status: '既有資料',
+        name: '嘉義市', isKey: true, status: '221/221 (11/28 22:01)',
         candidates: [
-          { no: 4, name: '王美惠', party: 'DPP', partyName: '民主進步黨', votes: 69815 },
+          { no: 1, name: '王義成', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 440 },
+          { no: 2, name: '陳愷璜', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 2240 },
           { no: 3, name: '張啓楷', party: 'TPP', partyName: '台灣民眾黨', votes: 55364 },
-          { no: 5, name: '黃宏成台灣阿成世界偉人財神總統', party: 'IND', partyName: '無黨籍', votes: 3175 }
+          { no: 4, name: '王美惠', party: 'DPP', partyName: '民主進步黨', votes: 69815 },
+          { no: 5, name: '黃宏成台灣阿成世界偉人財神總統', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 3175 }
         ]
       },
       {
-        name: '嘉義縣', isKey: true, status: '既有資料',
+        name: '嘉義縣', isKey: true, status: '538/540 (11/28 22:00)',
         candidates: [
-          { no: 2, name: '蔡易餘', party: 'DPP', partyName: '民主進步黨', votes: 144595 },
-          { no: 1, name: '吳品叡', party: 'IND', partyName: '無黨籍', votes: 113888 }
+          { no: 1, name: '吳品叡', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 117065 },
+          { no: 2, name: '蔡易餘', party: 'DPP', partyName: '民主進步黨', votes: 148211 }
         ]
       },
       {
-        name: '台南市', isKey: true, status: '1563/1563 (11/28 21:37)',
+        name: '台南市', isKey: true, status: '1563/1563 (11/28 21:59)',
         candidates: [
           { no: 1, name: '蕭燐洪', party: 'OTH', partyName: '臺灣SoR無法黨', votes: 5260 },
           { no: 2, name: '謝龍介', party: 'KMT', partyName: '中國國民黨', votes: 444098 },
@@ -365,82 +369,93 @@
         ]
       },
       {
-        name: '高雄市', isKey: true, status: '2089/2089 (11/28 21:37)',
+        name: '高雄市', isKey: true, status: '2088/2089 (11/28 21:59)',
         candidates: [
-          { no: 1, name: '張靜', party: 'OTH', partyName: '司法改革黨', votes: 7245 },
-          { no: 2, name: '王肇民', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 5564 },
-          { no: 3, name: '柯志恩', party: 'KMT', partyName: '中國國民黨', votes: 670728 },
-          { no: 4, name: '洪方隆', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 6452 },
-          { no: 5, name: '賴瑞隆', party: 'DPP', partyName: '民主進步黨', votes: 774882 }
+          { no: 1, name: '張靜', party: 'OTH', partyName: '司法改革黨', votes: 7243 },
+          { no: 2, name: '王肇民', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 5557 },
+          { no: 3, name: '柯志恩', party: 'KMT', partyName: '中國國民黨', votes: 670319 },
+          { no: 4, name: '洪方隆', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 6450 },
+          { no: 5, name: '賴瑞隆', party: 'DPP', partyName: '民主進步黨', votes: 774746 }
         ]
       },
       {
-        name: '基隆市', isKey: false, status: '既有資料',
+        name: '基隆市', isKey: false, status: '288/288 (11/28 22:01)',
         candidates: [
-          { no: 3, name: '謝國樑', party: 'KMT', partyName: '中國國民黨', votes: 99568 },
-          { no: 1, name: '童子瑋', party: 'DPP', partyName: '民主進步黨', votes: 92443 },
-          { no: 2, name: '魏造文', party: 'IND', partyName: '無黨籍', votes: 2184 }
+          { no: 1, name: '童子瑋', party: 'DPP', partyName: '民主進步黨', votes: 92790 },
+          { no: 2, name: '魏造文', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 2200 },
+          { no: 3, name: '謝國樑', party: 'KMT', partyName: '中國國民黨', votes: 99915 }
         ]
       },
       {
-        name: '南投縣', isKey: false, status: '既有資料',
+        name: '南投縣', isKey: false, status: '489/496 (11/28 22:00)',
         candidates: [
-          { no: 1, name: '許淑華', party: 'KMT', partyName: '中國國民黨', votes: 159632 },
-          { no: 2, name: '温世政', party: 'DPP', partyName: '民主進步黨', votes: 95873 }
+          { no: 1, name: '許淑華', party: 'KMT', partyName: '中國國民黨', votes: 166399 },
+          { no: 2, name: '温世政', party: 'DPP', partyName: '民主進步黨', votes: 100084 }
         ]
       },
       {
-        name: '屏東縣', isKey: false, status: '728/740 (11/28 21:31)',
+        name: '屏東縣', isKey: false, status: '736/740 (11/28 22:00)',
         candidates: [
-          { no: 1, name: '蘇清泉', party: 'KMT', partyName: '中國國民黨', votes: 165974 },
-          { no: 2, name: '周春米', party: 'DPP', partyName: '民主進步黨', votes: 265536 }
+          { no: 1, name: '蘇清泉', party: 'KMT', partyName: '中國國民黨', votes: 168559 },
+          { no: 2, name: '周春米', party: 'DPP', partyName: '民主進步黨', votes: 268953 }
         ]
       },
       {
-        name: '宜蘭縣', isKey: false, status: '既有資料',
+        name: '宜蘭縣', isKey: false, status: '436/436 (11/28 22:00)',
         candidates: [
-          { no: 1, name: '林國漳', party: 'DPP', partyName: '民主進步黨', votes: 127916 },
-          { no: 3, name: '吳宗憲', party: 'KMT', partyName: '中國國民黨', votes: 105953 },
-          { no: 5, name: '楊鉯婷', party: 'IND', partyName: '無黨籍', votes: 2228 }
+          { no: 1, name: '林國漳', party: 'DPP', partyName: '民主進步黨', votes: 131828 },
+          { no: 2, name: '陳宏毅', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 1570 },
+          { no: 3, name: '吳宗憲', party: 'KMT', partyName: '中國國民黨', votes: 108735 },
+          { no: 4, name: '劉燦輝', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 877 },
+          { no: 5, name: '楊鉯婷', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 2278 }
         ]
       },
       {
-        name: '花蓮縣', isKey: false, status: '既有資料',
+        name: '花蓮縣', isKey: false, status: '341/344 (11/28 22:00)',
         candidates: [
-          { no: 3, name: '游淑貞', party: 'KMT', partyName: '中國國民黨', votes: 59933 },
-          { no: 2, name: '張峻', party: 'IND', partyName: '無黨籍', votes: 59805 },
-          { no: 1, name: '魏嘉賢', party: 'IND', partyName: '無黨籍', votes: 39104 }
+          { no: 1, name: '魏嘉賢', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 40417 },
+          { no: 2, name: '張峻', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 61992 },
+          { no: 3, name: '游淑貞', party: 'KMT', partyName: '中國國民黨', votes: 62296 },
+          { no: 4, name: '羅佩秦', party: 'OTH', partyName: '台灣工黨', votes: 616 }
         ]
       },
       {
-        name: '臺東縣', isKey: false, status: '既有資料',
+        name: '臺東縣', isKey: false, status: '231/236 (11/28 22:01)',
         candidates: [
-          { no: 4, name: '吳秀華', party: 'KMT', partyName: '中國國民黨', votes: 62042 },
-          { no: 2, name: '陳瑩', party: 'DPP', partyName: '民主進步黨', votes: 36764 },
-          { no: 1, name: '李吳穎智', party: 'IND', partyName: '無黨籍', votes: 1232 }
+          { no: 1, name: '李吳穎智', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 1312 },
+          { no: 2, name: '陳瑩', party: 'DPP', partyName: '民主進步黨', votes: 39338 },
+          { no: 3, name: '王志偉', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 1109 },
+          { no: 4, name: '吳秀華', party: 'KMT', partyName: '中國國民黨', votes: 66642 }
         ]
       },
       {
-        name: '澎湖縣', isKey: false, status: '既有資料',
+        name: '澎湖縣', isKey: false, status: '121/121 (11/28 22:01)',
         candidates: [
-          { no: 5, name: '陳振中', party: 'KMT', partyName: '中國國民黨', votes: 21167 },
-          { no: 4, name: '吳淑瑾', party: 'DPP', partyName: '民主進步黨', votes: 15814 },
-          { no: 3, name: '葉竹林', party: 'IND', partyName: '無黨籍', votes: 10020 }
+          { no: 1, name: '許智富', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 2106 },
+          { no: 2, name: '周倪安', party: 'OTH', partyName: '台聯黨', votes: 790 },
+          { no: 3, name: '葉竹林', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 10313 },
+          { no: 4, name: '吳淑瑾', party: 'DPP', partyName: '民主進步黨', votes: 16198 },
+          { no: 5, name: '陳振中', party: 'KMT', partyName: '中國國民黨', votes: 21832 },
+          { no: 6, name: '陳盡川', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 449 }
         ]
       },
       {
-        name: '金門縣', isKey: false, status: '既有資料',
+        name: '金門縣', isKey: false, status: '101/101 (11/28 22:00)',
         candidates: [
+          { no: 1, name: '張國威', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 1040 },
+          { no: 2, name: '李文良', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 13253 },
+          { no: 3, name: '洪和成', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 606 },
+          { no: 4, name: '張火木', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 145 },
           { no: 5, name: '陳玉珍', party: 'KMT', partyName: '中國國民黨', votes: 28750 },
-          { no: 2, name: '李文良', party: 'IND', partyName: '無黨籍', votes: 13253 },
-          { no: 1, name: '張國威', party: 'IND', partyName: '無黨籍', votes: 1040 }
+          { no: 6, name: '梁文韜', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 763 },
+          { no: 7, name: '黃世團', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 720 }
         ]
       },
       {
-        name: '連江縣', isKey: false, status: '既有資料',
+        name: '連江縣', isKey: false, status: '12/12 (11/28 22:01)',
         candidates: [
           { no: 1, name: '王忠銘', party: 'KMT', partyName: '中國國民黨', votes: 4494 },
-          { no: 2, name: '曹爾元', party: 'IND', partyName: '無黨籍', votes: 3211 }
+          { no: 2, name: '曹爾元', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 3211 }
         ]
       }
     ];
@@ -695,4 +710,4 @@
     });
   </script>
 </body>
-</html>
+</html>
