@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 台灣九合一大選 中選會開票總覽與政黨總得票統計</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      line-height: 1.25;
+      margin: 0;
+      padding: 0;
+      font-size: 15px;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .county-shape {
+      stroke: #ffffff;
+      stroke-width: 1.4;
+      stroke-linejoin: round;
+      cursor: pointer;
+      transition: fill 0.25s ease, filter 0.15s ease;
+    }
+    .county-shape:hover { filter: brightness(1.08); stroke: #0f172a; stroke-width: 2.2; }
+    .county-label {
+      font-size: 11px;
+      font-weight: 900;
+      fill: #0f172a;
+      pointer-events: none;
+      text-anchor: middle;
+      paint-order: stroke;
+      stroke: rgba(255, 255, 255, 0.95);
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+    .map-callout {
+      font-size: 11.5px;
+      font-weight: 800;
+      pointer-events: none;
+      paint-order: stroke;
+      stroke: rgba(255, 255, 255, 0.96);
+      stroke-width: 3.2px;
+      stroke-linejoin: round;
+    }
+    table.compact-table th, table.compact-table td {
+      padding: 5px 8px;
+      line-height: 1.2;
+      border-bottom: 1px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    table.compact-table tr:hover td {
+      filter: brightness(0.96);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部列 -->
+  <header class="bg-slate-900 text-white px-4 py-2 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 sticky top-0 z-30 shadow">
+    <div class="flex items-center gap-2.5">
+      <span class="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black text-base">2026</span>
+      <h1 class="font-black text-base sm:text-lg tracking-tight">台灣九合一大選 中選會開票與政黨總得票統計</h1>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+      <span id="header-seat-kmt" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1e56a0] text-white">國民黨 12席</span>
+      <span id="header-seat-dpp" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#1b8a4b] text-white">民進黨 9席</span>
+      <span id="header-seat-ind" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#5c6672] text-white">無黨籍 1席</span>
+      <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40">中選會更新：11/28 21:37</span>
+    </div>
+  </header>
+
+  <main class="max-w-[1540px] mx-auto p-2.5 space-y-2.5">
+
+    <!-- 基準人口與選舉人對照條 + 全台政黨總得票數統計 -->
+    <section class="bg-white rounded-lg border border-slate-300 p-2.5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 mb-2 border-b border-slate-200">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-black text-base text-slate-950">全台 22 縣市首長 政黨總得票數與席次統計</span>
+          <span id="grand-total-votes" class="px-2 py-0.5 rounded bg-slate-800 text-white text-xs sm:text-sm font-black tabular-nums">全台首長開票合計：計算中...</span>
+          <span id="turnout-est" class="px-2 py-0.5 rounded bg-amber-100 text-amber-950 text-xs sm:text-sm font-extrabold tabular-nums">佔縣市長選舉人(19,576,028)：計算中...</span>
+        </div>
+        <span class="text-xs font-bold text-slate-600">來源：中央選舉委員會計票查詢（11/28 21:37 已更新 8 縣市，其餘縣市沿用前次資料）</span>
+      </div>
+
+      <!-- 總得票比例橫條圖 -->
+      <div id="party-vote-bar" class="w-full h-7 rounded-md overflow-hidden flex bg-slate-200 mb-2.5 font-black text-xs sm:text-sm text-white shadow-inner tabular-nums"></div>
+
+      <!-- 政黨總得票卡片列 -->
+      <div id="party-summary-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 tabular-nums"></div>
+    </section>
+
+    <!-- 上半部：左側地圖 + 右側重點縣市快速得票對比卡 -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-2.5 items-stretch">
+      
+      <!-- 左側：台灣地圖 + 外部大字直接標註主要縣市票數 (5欄) -->
+      <div class="xl:col-span-5 bg-white rounded-lg border border-slate-300 p-2.5 flex flex-col justify-between shadow-sm">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-1.5 mb-1.5">
+          <span class="font-black text-sm text-slate-900">台灣政黨版圖與大縣市票數標註圖</span>
+          <div class="flex items-center gap-2.5 text-xs font-extrabold">
+            <span class="flex items-center gap-1"><i class="w-3 h-3 inline-block bg-[#1e56a0] rounded-xs"></i>國民黨</span>
+            <span class="flex items-center gap-1"><i class="w-3 h-3 inline-block bg-[#1b8a4b] rounded-xs"></i>民進黨</span>
+            <span class="flex items-center gap-1"><i class="w-3 h-3 inline-block bg-[#5c6672] rounded-xs"></i>無黨籍</span>
+          </div>
+        </div>
+
+        <div class="relative bg-slate-50 rounded border border-slate-200 flex-1 flex items-center justify-center overflow-hidden">
+          <svg id="taiwan-svg" viewBox="0 0 760 650" class="w-full h-auto max-h-[540px] select-none">
+            <!-- 離島 -->
+            <g id="county-連江縣" onclick="highlightRow('連江縣')">
+              <rect x="14" y="14" width="92" height="58" rx="4" fill="#fff" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+              <path class="county-shape" d="M32,30 L42,27 L46,33 L37,37 Z M52,25 L60,23 L62,29 L54,30 Z M72,36 L80,34 L83,40 L74,42 Z" />
+              <text x="60" y="65" class="county-label">連江(藍)</text>
+            </g>
+            <g id="county-金門縣" onclick="highlightRow('金門縣')">
+              <rect x="14" y="78" width="92" height="60" rx="4" fill="#fff" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+              <path class="county-shape" d="M44,98 L58,94 L72,96 L79,102 L74,112 L62,110 L55,114 L46,112 Z" />
+              <text x="60" y="131" class="county-label">金門(藍)</text>
+            </g>
+            <g id="county-澎湖縣" onclick="highlightRow('澎湖縣')">
+              <rect x="14" y="210" width="92" height="80" rx="4" fill="#fff" stroke="#cbd5e1" stroke-dasharray="3 2"/>
+              <path class="county-shape" d="M50,224 L59,222 L62,232 L54,235 Z M64,234 L73,233 L75,244 L65,246 Z M47,240 L56,238 L58,250 L48,252 Z" />
+              <text x="60" y="282" class="county-label">澎湖(藍)</text>
+            </g>
+
+            <!-- 台灣本島 -->
+            <g id="taiwan-mainland" transform="translate(85, 0)">
+              <g id="county-新北市" onclick="highlightRow('新北市')"><path class="county-shape" d="M388,36 L418,32 L446,45 L476,65 L492,84 L474,98 L452,115 L432,126 L410,124 L394,108 L374,96 L360,82 L368,62 L378,46 Z" /></g>
+              <g id="county-基隆市" onclick="highlightRow('基隆市')"><path class="county-shape" d="M432,42 L452,44 L456,57 L441,63 L428,55 Z" /></g>
+              <g id="county-台北市" onclick="highlightRow('台北市')"><path class="county-shape" d="M402,52 L423,50 L430,66 L422,80 L404,79 L397,65 Z" /></g>
+              <g id="county-桃園市" onclick="highlightRow('桃園市')"><path class="county-shape" d="M360,82 L374,96 L394,108 L410,124 L398,144 L382,150 L364,132 L342,112 L332,96 Z" /></g>
+              <g id="county-新竹縣" onclick="highlightRow('新竹縣')"><path class="county-shape" d="M332,96 L342,112 L364,132 L382,150 L376,174 L354,182 L334,166 L316,144 L308,124 L318,108 Z" /></g>
+              <g id="county-新竹市" onclick="highlightRow('新竹市')"><path class="county-shape" d="M308,116 L325,115 L329,131 L314,136 L304,128 Z" /></g>
+              <g id="county-苗栗縣" onclick="highlightRow('苗栗縣')"><path class="county-shape" d="M304,128 L314,136 L334,166 L354,182 L352,202 L322,208 L292,202 L274,186 L286,154 Z" /></g>
+              <g id="county-台中市" onclick="highlightRow('台中市')"><path class="county-shape" d="M274,186 L292,202 L322,208 L352,202 L376,208 L382,232 L354,244 L318,246 L282,248 L254,242 L258,214 Z" /></g>
+              <g id="county-彰化縣" onclick="highlightRow('彰化縣')"><path class="county-shape" d="M254,242 L282,248 L286,286 L274,308 L234,306 L224,288 L238,262 Z" /></g>
+              <g id="county-南投縣" onclick="highlightRow('南投縣')"><path class="county-shape" d="M282,248 L318,246 L354,244 L366,274 L360,318 L342,344 L314,344 L292,324 L274,308 L286,286 Z" /></g>
+              <g id="county-雲林縣" onclick="highlightRow('雲林縣')"><path class="county-shape" d="M224,306 L274,308 L292,324 L288,348 L246,352 L212,348 L216,326 Z" /></g>
+              <g id="county-嘉義縣" onclick="highlightRow('嘉義縣')"><path class="county-shape" d="M212,348 L246,352 L288,348 L314,344 L322,374 L296,396 L256,396 L214,392 L204,372 Z" /></g>
+              <g id="county-嘉義市" onclick="highlightRow('嘉義市')"><path class="county-shape" d="M244,362 L264,361 L266,376 L245,377 Z" /></g>
+              <g id="county-台南市" onclick="highlightRow('台南市')"><path class="county-shape" d="M204,392 L256,396 L284,412 L276,446 L248,466 L212,464 L196,438 L198,412 Z" /></g>
+              <g id="county-高雄市" onclick="highlightRow('高雄市')"><path class="county-shape" d="M284,396 L322,374 L336,392 L324,432 L298,468 L280,506 L254,528 L234,518 L212,464 L248,466 L276,446 Z" /></g>
+              <g id="county-屏東縣" onclick="highlightRow('屏東縣')"><path class="county-shape" d="M254,528 L280,506 L298,468 L316,478 L318,522 L310,568 L316,608 L302,624 L288,616 L282,582 L262,554 Z" /></g>
+              <g id="county-宜蘭縣" onclick="highlightRow('宜蘭縣')"><path class="county-shape" d="M452,115 L474,98 L482,126 L474,158 L462,188 L430,192 L396,188 L376,174 L382,150 L398,144 L410,124 L432,126 Z" /></g>
+              <g id="county-花蓮縣" onclick="highlightRow('花蓮縣')"><path class="county-shape" d="M376,174 L396,188 L430,192 L462,188 L452,238 L436,294 L420,348 L398,376 L368,366 L342,344 L360,318 L366,274 L354,244 L382,232 L376,208 Z" /></g>
+              <g id="county-臺東縣" onclick="highlightRow('臺東縣')"><path class="county-shape" d="M322,374 L342,344 L368,366 L398,376 L420,348 L412,394 L388,446 L358,494 L332,534 L310,568 L318,522 L316,478 L298,468 L324,432 L336,392 Z" /></g>
+
+              <text x="413" y="68" class="county-label">台北</text>
+              <text x="454" y="88" class="county-label">新北</text>
+              <text x="369" y="118" class="county-label">桃園</text>
+              <text x="348" y="148" class="county-label">竹縣</text>
+              <text x="316" y="182" class="county-label">苗栗</text>
+              <text x="318" y="228" class="county-label">台中</text>
+              <text x="256" y="280" class="county-label">彰化</text>
+              <text x="325" y="295" class="county-label">南投</text>
+              <text x="250" y="334" class="county-label">雲林</text>
+              <text x="278" y="384" class="county-label">嘉縣</text>
+              <text x="236" y="432" class="county-label">台南</text>
+              <text x="276" y="478" class="county-label">高雄</text>
+              <text x="294" y="548" class="county-label">屏東</text>
+              <text x="432" y="158" class="county-label">宜蘭</text>
+              <text x="404" y="278" class="county-label">花蓮</text>
+              <text x="366" y="436" class="county-label">台東</text>
+            </g>
+
+            <!-- 直接引線標註主要大縣市得票數 -->
+            <g stroke="#64748b" stroke-width="1.1" stroke-dasharray="2.5 1.5">
+              <line x1="498" y1="62" x2="582" y2="34" />
+              <line x1="540" y1="88" x2="582" y2="76" />
+              <line x1="445" y1="108" x2="292" y2="86" />
+              <line x1="390" y1="125" x2="292" y2="124" />
+              <line x1="380" y1="175" x2="292" y2="168" />
+              <line x1="360" y1="220" x2="292" y2="212" />
+              <line x1="325" y1="275" x2="292" y2="270" />
+              <line x1="310" y1="328" x2="292" y2="324" />
+              <line x1="330" y1="368" x2="292" y2="376" />
+              <line x1="295" y1="430" x2="292" y2="432" />
+              <line x1="325" y1="485" x2="292" y2="488" />
+            </g>
+
+            <!-- 右上標註文字（中選會 11/28 21:37 最新票數） -->
+            <text x="586" y="30" class="map-callout" fill="#1e56a0">台北｜蔣 780,000</text>
+            <text x="586" y="44" class="map-callout" fill="#475569">沈 663,157 (+8.0%)</text>
+
+            <text x="586" y="72" class="map-callout" fill="#1e56a0">新北｜李 1,111,226</text>
+            <text x="586" y="86" class="map-callout" fill="#475569">蘇 1,046,882 (+3.0%)</text>
+
+            <text x="288" y="84" text-anchor="end" class="map-callout" fill="#1e56a0">桃園｜張善政 647,498 (勝黃 515,453)</text>
+            <text x="288" y="118" text-anchor="end" class="map-callout" fill="#475569">竹市｜高虹安 129,159 (勝莊 89,261)</text>
+            <text x="288" y="133" text-anchor="end" class="map-callout" fill="#1b8a4b">竹縣｜鄭朝方 139,480 (勝徐 103,838)</text>
+            <text x="288" y="168" text-anchor="end" class="map-callout" fill="#1e56a0">苗栗｜鍾東錦 172,883 (勝陳 104,676)</text>
+            <text x="288" y="212" text-anchor="end" class="map-callout" fill="#1b8a4b">台中｜何欣純 776,311 (勝江 741,230)</text>
+            <text x="288" y="270" text-anchor="end" class="map-callout" fill="#1b8a4b">彰化｜陳素月 278,620 (勝魏 245,441)</text>
+            <text x="288" y="324" text-anchor="end" class="map-callout" fill="#1e56a0">雲林｜張嘉郡 169,694 (勝劉 169,062)</text>
+            <text x="288" y="368" text-anchor="end" class="map-callout" fill="#1b8a4b">嘉市｜王美惠 69,815 (勝張 55,364)</text>
+            <text x="288" y="383" text-anchor="end" class="map-callout" fill="#1b8a4b">嘉縣｜蔡易餘 144,595 (勝吳 113,888)</text>
+            <text x="288" y="432" text-anchor="end" class="map-callout" fill="#1b8a4b">台南｜陳亭妃 521,419 (勝謝 444,098)</text>
+            <text x="288" y="488" text-anchor="end" class="map-callout" fill="#1b8a4b">高雄｜賴瑞隆 774,882 (勝柯 670,728)</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 右側：指定重點大縣市並列得票總覽卡 (7欄) -->
+      <div class="xl:col-span-7 bg-white rounded-lg border border-slate-300 p-2.5 flex flex-col justify-between shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-slate-200 pb-1.5 mb-2">
+          <span class="font-black text-sm text-slate-900">指定重點大縣市得票速覽（由北至南・中選會 11/28 21:37 最新開票）</span>
+          <span class="text-xs text-slate-600 font-bold">藍底：國民黨｜綠底：民進黨｜灰底：無黨籍</span>
+        </div>
+
+        <div id="key-counties-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+      </div>
+
+    </div>
+
+    <!-- 下半部：全台 22 縣市完整得票排序與政黨標色總表 -->
+    <section class="bg-white rounded-lg border border-slate-300 p-2.5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-200">
+        <div class="flex items-center gap-2">
+          <h2 class="font-black text-base text-slate-900">全台 22 縣市得票完整明細表（依政黨顏色標色）</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 text-xs sm:text-sm">
+          <button onclick="setTableFilter('key')" id="tab-key" class="px-2.5 py-1 rounded font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">僅看指定大縣市 (13)</button>
+          <button onclick="setTableFilter('all')" id="tab-all" class="px-2.5 py-1 rounded font-bold bg-slate-900 text-white">顯示全台全部 (22)</button>
+          <span class="text-slate-300 mx-1">|</span>
+          <span class="text-slate-600 font-bold">排序：</span>
+          <button onclick="setTableSort('votes')" id="sort-votes" class="px-2.5 py-1 rounded font-bold bg-amber-400 text-slate-950">最高票數由高到低</button>
+          <button onclick="setTableSort('geo')" id="sort-geo" class="px-2.5 py-1 rounded font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">地理順序(北→南→東)</button>
+          <button onclick="setTableSort('margin')" id="sort-margin" class="px-2.5 py-1 rounded font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">差距最小(激戰優先)</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full compact-table text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-slate-800 text-white font-bold text-xs sm:text-sm">
+              <th class="w-9 text-center">#</th>
+              <th>縣市</th>
+              <th>勝出政黨</th>
+              <th>第 1 名（最高票）</th>
+              <th class="text-right">第 1 名得票數</th>
+              <th class="text-right">得票率</th>
+              <th>第 2 名（主要對手）</th>
+              <th class="text-right">第 2 名得票數</th>
+              <th class="text-right">得票率</th>
+              <th>第 3 名 / 其他候選人</th>
+              <th class="text-right">領先票差</th>
+              <th class="text-right">差距%</th>
+            </tr>
+          </thead>
+          <tbody id="election-table-body" class="tabular-nums"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const MAYORS_ELECTOR_BASE = 19576028;
+    const KEY_COUNTY_NAMES = [
+      '台北市', '新北市', '桃園市', '新竹市', '新竹縣',
+      '苗栗縣', '台中市', '彰化縣', '雲林縣', '嘉義市',
+      '嘉義縣', '台南市', '高雄市'
+    ];
+
+    const ELECTION_DATA = [
+      {
+        name: '台北市', isKey: true, status: '1787/1790 (11/28 21:37)',
+        candidates: [
+          { no: 1, name: '郭璽', party: 'OTH', partyName: '台灣麻將最大黨', votes: 2539 },
+          { no: 2, name: '林志成', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 1031 },
+          { no: 3, name: '沈伯洋', party: 'DPP', partyName: '民主進步黨', votes: 663157 },
+          { no: 4, name: '蕭文乾', party: 'OTH', partyName: '臺灣SoR無法黨', votes: 2010 },
+          { no: 5, name: '蔣萬安', party: 'KMT', partyName: '中國國民黨', votes: 780000 },
+          { no: 6, name: '唐新民', party: 'OTH', partyName: '三勢團結促進聯盟', votes: 2901 }
+        ]
+      },
+      {
+        name: '新北市', isKey: true, status: '2711/2728 (11/28 21:37)',
+        candidates: [
+          { no: 1, name: '蘇巧慧', party: 'DPP', partyName: '民主進步黨', votes: 1046882 },
+          { no: 2, name: '蘇輝湟', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 11735 },
+          { no: 3, name: '李四川', party: 'KMT', partyName: '中國國民黨', votes: 1111226 }
+        ]
+      },
+      {
+        name: '桃園市', isKey: true, status: '1479/1479 (11/28 21:37)',
+        candidates: [
+          { no: 1, name: '黃世杰', party: 'DPP', partyName: '民主進步黨', votes: 515453 },
+          { no: 2, name: '張善政', party: 'KMT', partyName: '中國國民黨', votes: 647498 }
+        ]
+      },
+      {
+        name: '新竹市', isKey: true, status: '359/359 (11/28 21:37)',
+        candidates: [
+          { no: 1, name: '高虹安', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 129159 },
+          { no: 2, name: '何志勇', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 6422 },
+          { no: 3, name: '莊競程', party: 'DPP', partyName: '民主進步黨', votes: 89261 }
+        ]
+      },
+      {
+        name: '新竹縣', isKey: true, status: '418/492 (11/28 21:37)',
+        candidates: [
+          { no: 1, name: '鄭朝方', party: 'DPP', partyName: '民主進步黨', votes: 139480 },
+          { no: 2, name: '徐欣瑩', party: 'KMT', partyName: '中國國民黨', votes: 103838 },
+          { no: 3, name: '朱定瑀', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 5619 }
+        ]
+      },
+      {
+        name: '苗栗縣', isKey: true, status: '既有資料',
+        candidates: [
+          { no: 2, name: '鍾東錦', party: 'KMT', partyName: '中國國民黨', votes: 172883 },
+          { no: 1, name: '陳品安', party: 'DPP', partyName: '民主進步黨', votes: 104676 }
+        ]
+      },
+      {
+        name: '台中市', isKey: true, status: '1980/1980 (11/28 21:37)',
+        candidates: [
+          { no: 1, name: '何欣純', party: 'DPP', partyName: '民主進步黨', votes: 776311 },
+          { no: 2, name: '洪麗華', party: 'OTH', partyName: '司法正義黨', votes: 14113 },
+          { no: 3, name: '江啟臣', party: 'KMT', partyName: '中國國民黨', votes: 741230 }
+        ]
+      },
+      {
+        name: '彰化縣', isKey: true, status: '既有資料',
+        candidates: [
+          { no: 1, name: '陳素月', party: 'DPP', partyName: '民主進步黨', votes: 278620 },
+          { no: 2, name: '魏平政', party: 'KMT', partyName: '中國國民黨', votes: 245441 },
+          { no: 3, name: '邱建富', party: 'IND', partyName: '無黨籍', votes: 65103 }
+        ]
+      },
+      {
+        name: '雲林縣', isKey: true, status: '既有資料',
+        candidates: [
+          { no: 2, name: '張嘉郡', party: 'KMT', partyName: '中國國民黨', votes: 169694 },
+          { no: 3, name: '劉建國', party: 'DPP', partyName: '民主進步黨', votes: 169062 },
+          { no: 1, name: '吳炳輝', party: 'IND', partyName: '無黨籍', votes: 2967 }
+        ]
+      },
+      {
+        name: '嘉義市', isKey: true, status: '既有資料',
+        candidates: [
+          { no: 4, name: '王美惠', party: 'DPP', partyName: '民主進步黨', votes: 69815 },
+          { no: 3, name: '張啓楷', party: 'TPP', partyName: '台灣民眾黨', votes: 55364 },
+          { no: 5, name: '黃宏成台灣阿成世界偉人財神總統', party: 'IND', partyName: '無黨籍', votes: 3175 }
+        ]
+      },
+      {
+        name: '嘉義縣', isKey: true, status: '既有資料',
+        candidates: [
+          { no: 2, name: '蔡易餘', party: 'DPP', partyName: '民主進步黨', votes: 144595 },
+          { no: 1, name: '吳品叡', party: 'IND', partyName: '無黨籍', votes: 113888 }
+        ]
+      },
+      {
+        name: '台南市', isKey: true, status: '1563/1563 (11/28 21:37)',
+        candidates: [
+          { no: 1, name: '蕭燐洪', party: 'OTH', partyName: '臺灣SoR無法黨', votes: 5260 },
+          { no: 2, name: '謝龍介', party: 'KMT', partyName: '中國國民黨', votes: 444098 },
+          { no: 3, name: '陳亭妃', party: 'DPP', partyName: '民主進步黨', votes: 521419 },
+          { no: 4, name: '葉人文', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 22664 }
+        ]
+      },
+      {
+        name: '高雄市', isKey: true, status: '2089/2089 (11/28 21:37)',
+        candidates: [
+          { no: 1, name: '張靜', party: 'OTH', partyName: '司法改革黨', votes: 7245 },
+          { no: 2, name: '王肇民', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 5564 },
+          { no: 3, name: '柯志恩', party: 'KMT', partyName: '中國國民黨', votes: 670728 },
+          { no: 4, name: '洪方隆', party: 'IND', partyName: '無黨籍及未經政黨推薦', votes: 6452 },
+          { no: 5, name: '賴瑞隆', party: 'DPP', partyName: '民主進步黨', votes: 774882 }
+        ]
+      },
+      {
+        name: '基隆市', isKey: false, status: '既有資料',
+        candidates: [
+          { no: 3, name: '謝國樑', party: 'KMT', partyName: '中國國民黨', votes: 99568 },
+          { no: 1, name: '童子瑋', party: 'DPP', partyName: '民主進步黨', votes: 92443 },
+          { no: 2, name: '魏造文', party: 'IND', partyName: '無黨籍', votes: 2184 }
+        ]
+      },
+      {
+        name: '南投縣', isKey: false, status: '既有資料',
+        candidates: [
+          { no: 1, name: '許淑華', party: 'KMT', partyName: '中國國民黨', votes: 159632 },
+          { no: 2, name: '温世政', party: 'DPP', partyName: '民主進步黨', votes: 95873 }
+        ]
+      },
+      {
+        name: '屏東縣', isKey: false, status: '728/740 (11/28 21:31)',
+        candidates: [
+          { no: 1, name: '蘇清泉', party: 'KMT', partyName: '中國國民黨', votes: 165974 },
+          { no: 2, name: '周春米', party: 'DPP', partyName: '民主進步黨', votes: 265536 }
+        ]
+      },
+      {
+        name: '宜蘭縣', isKey: false, status: '既有資料',
+        candidates: [
+          { no: 1, name: '林國漳', party: 'DPP', partyName: '民主進步黨', votes: 127916 },
+          { no: 3, name: '吳宗憲', party: 'KMT', partyName: '中國國民黨', votes: 105953 },
+          { no: 5, name: '楊鉯婷', party: 'IND', partyName: '無黨籍', votes: 2228 }
+        ]
+      },
+      {
+        name: '花蓮縣', isKey: false, status: '既有資料',
+        candidates: [
+          { no: 3, name: '游淑貞', party: 'KMT', partyName: '中國國民黨', votes: 59933 },
+          { no: 2, name: '張峻', party: 'IND', partyName: '無黨籍', votes: 59805 },
+          { no: 1, name: '魏嘉賢', party: 'IND', partyName: '無黨籍', votes: 39104 }
+        ]
+      },
+      {
+        name: '臺東縣', isKey: false, status: '既有資料',
+        candidates: [
+          { no: 4, name: '吳秀華', party: 'KMT', partyName: '中國國民黨', votes: 62042 },
+          { no: 2, name: '陳瑩', party: 'DPP', partyName: '民主進步黨', votes: 36764 },
+          { no: 1, name: '李吳穎智', party: 'IND', partyName: '無黨籍', votes: 1232 }
+        ]
+      },
+      {
+        name: '澎湖縣', isKey: false, status: '既有資料',
+        candidates: [
+          { no: 5, name: '陳振中', party: 'KMT', partyName: '中國國民黨', votes: 21167 },
+          { no: 4, name: '吳淑瑾', party: 'DPP', partyName: '民主進步黨', votes: 15814 },
+          { no: 3, name: '葉竹林', party: 'IND', partyName: '無黨籍', votes: 10020 }
+        ]
+      },
+      {
+        name: '金門縣', isKey: false, status: '既有資料',
+        candidates: [
+          { no: 5, name: '陳玉珍', party: 'KMT', partyName: '中國國民黨', votes: 28750 },
+          { no: 2, name: '李文良', party: 'IND', partyName: '無黨籍', votes: 13253 },
+          { no: 1, name: '張國威', party: 'IND', partyName: '無黨籍', votes: 1040 }
+        ]
+      },
+      {
+        name: '連江縣', isKey: false, status: '既有資料',
+        candidates: [
+          { no: 1, name: '王忠銘', party: 'KMT', partyName: '中國國民黨', votes: 4494 },
+          { no: 2, name: '曹爾元', party: 'IND', partyName: '無黨籍', votes: 3211 }
+        ]
+      }
+    ];
+
+    const PARTY_META = {
+      KMT: {
+        name: '中國國民黨', short: '國民黨', hex: '#1e56a0',
+        badge: 'bg-[#1e56a0] text-white', rowBg: 'bg-blue-50/80',
+        cardBg: 'bg-blue-50/75 border-blue-300', text: 'text-[#1e56a0]', dot: 'bg-[#1e56a0]'
+      },
+      DPP: {
+        name: '民主進步黨', short: '民進黨', hex: '#1b8a4b',
+        badge: 'bg-[#1b8a4b] text-white', rowBg: 'bg-emerald-50/80',
+        cardBg: 'bg-emerald-50/75 border-emerald-300', text: 'text-[#1b8a4b]', dot: 'bg-[#1b8a4b]'
+      },
+      IND: {
+        name: '無黨籍', short: '無黨籍', hex: '#5c6672',
+        badge: 'bg-[#5c6672] text-white', rowBg: 'bg-slate-100/95',
+        cardBg: 'bg-slate-100/90 border-slate-300', text: 'text-slate-700', dot: 'bg-[#5c6672]'
+      },
+      TPP: {
+        name: '台灣民眾黨', short: '民眾黨', hex: '#0891b2',
+        badge: 'bg-cyan-600 text-white', rowBg: 'bg-cyan-50/80',
+        cardBg: 'bg-cyan-50/75 border-cyan-300', text: 'text-cyan-700', dot: 'bg-cyan-600'
+      },
+      OTH: {
+        name: '其他政黨', short: '其他政黨', hex: '#7c3aed',
+        badge: 'bg-purple-600 text-white', rowBg: 'bg-purple-50/80',
+        cardBg: 'bg-purple-50/75 border-purple-300', text: 'text-purple-700', dot: 'bg-purple-600'
+      }
+    };
+
+    let currentFilter = 'all';
+    let currentSort = 'votes';
+
+    function fmt(n) {
+      return Number(n).toLocaleString('zh-TW');
+    }
+
+    function analyze(county, geoIdx) {
+      const sorted = [...county.candidates].sort((a, b) => b.votes - a.votes);
+      const total = sorted.reduce((s, c) => s + c.votes, 0);
+      const c1 = sorted[0];
+      const c2 = sorted[1] || { name: '-', party: 'IND', votes: 0 };
+      const c3 = sorted[2] || null;
+      const diff = c1.votes - c2.votes;
+      const diffPct = total > 0 ? (diff / total) * 100 : 0;
+      return { ...county, geoIdx, sorted, total, c1, c2, c3, diff, diffPct };
+    }
+
+    const ANALYZED_ALL = ELECTION_DATA.map((c, idx) => analyze(c, idx));
+
+    function renderPartyTotals() {
+      const stats = {
+        KMT: { votes: 0, seats: 0, candidates: 0 },
+        DPP: { votes: 0, seats: 0, candidates: 0 },
+        IND: { votes: 0, seats: 0, candidates: 0 },
+        TPP: { votes: 0, seats: 0, candidates: 0 },
+        OTH: { votes: 0, seats: 0, candidates: 0 }
+      };
+
+      let grandTotal = 0;
+
+      ANALYZED_ALL.forEach(c => {
+        if (stats[c.c1.party]) stats[c.c1.party].seats += 1;
+        c.candidates.forEach(cand => {
+          const p = stats[cand.party] ? cand.party : 'OTH';
+          stats[p].votes += cand.votes;
+          stats[p].candidates += 1;
+          grandTotal += cand.votes;
+        });
+      });
+
+      document.getElementById('header-seat-kmt').textContent = `國民黨 ${stats.KMT.seats}席`;
+      document.getElementById('header-seat-dpp').textContent = `民進黨 ${stats.DPP.seats}席`;
+      document.getElementById('header-seat-ind').textContent = `無黨籍 ${stats.IND.seats}席`;
+
+      const electorRatio = ((grandTotal / MAYORS_ELECTOR_BASE) * 100).toFixed(2);
+      document.getElementById('grand-total-votes').textContent = `全台首長得票合計：${fmt(grandTotal)} 票`;
+      document.getElementById('turnout-est').textContent = `約佔縣市長選舉人 ${electorRatio}%`;
+
+      const order = ['KMT', 'DPP', 'IND', 'TPP', 'OTH'];
+
+      document.getElementById('party-vote-bar').innerHTML = order.map(key => {
+        const pct = grandTotal > 0 ? (stats[key].votes / grandTotal) * 100 : 0;
+        const meta = PARTY_META[key];
+        const label = pct >= 8 ? `${meta.short} ${pct.toFixed(2)}%` : '';
+        return `<div style="width:${pct}%; background:${meta.hex}" title="${meta.name}：${fmt(stats[key].votes)}票 (${pct.toFixed(2)}%)" class="flex items-center justify-center transition-all duration-500">${label}</div>`;
+      }).join('');
+
+      document.getElementById('party-summary-cards').innerHTML = order.map(key => {
+        const item = stats[key];
+        const meta = PARTY_META[key];
+        const pct = grandTotal > 0 ? ((item.votes / grandTotal) * 100).toFixed(2) : '0.00';
+
+        return `
+          <div class="rounded-md border px-3 py-2 ${meta.cardBg}">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="px-2 py-0.5 rounded text-xs font-black ${meta.badge}">${meta.name}</span>
+              <span class="text-xs sm:text-sm font-black ${meta.text}">當選 ${item.seats} 席</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-1 mt-1">
+              <span class="text-lg sm:text-xl font-black text-slate-950">${fmt(item.votes)} <span class="text-xs font-bold text-slate-600">票</span></span>
+              <span class="text-sm sm:text-base font-black ${meta.text}">${pct}%</span>
+            </div>
+            <div class="text-xs font-semibold text-slate-600 mt-0.5">參選人數：${item.candidates} 人</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function colorMap() {
+      ANALYZED_ALL.forEach(c => {
+        const g = document.getElementById(`county-${c.name}`);
+        if (!g) return;
+        const meta = PARTY_META[c.c1.party] || PARTY_META.OTH;
+        g.querySelectorAll('.county-shape').forEach(p => { p.style.fill = meta.hex; });
+      });
+    }
+
+    function renderKeyCards() {
+      const container = document.getElementById('key-counties-grid');
+      const keyItems = ANALYZED_ALL.filter(c => KEY_COUNTY_NAMES.includes(c.name));
+
+      container.innerHTML = keyItems.map(c => {
+        const m1 = PARTY_META[c.c1.party] || PARTY_META.OTH;
+        const m2 = PARTY_META[c.c2.party] || PARTY_META.OTH;
+        const p1 = ((c.c1.votes / c.total) * 100).toFixed(1);
+        const p2 = ((c.c2.votes / c.total) * 100).toFixed(1);
+        const isClose = c.diffPct < 3;
+
+        return `
+          <div onclick="highlightRow('${c.name}')" class="cursor-pointer rounded-md border px-2.5 py-2 transition hover:shadow ${m1.cardBg}">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <div class="flex items-center gap-1">
+                <span class="font-black text-base text-slate-950">${c.name}</span>
+                ${isClose ? '<span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[11px] font-black">激戰</span>' : ''}
+              </div>
+              <span class="px-1.5 py-0.5 rounded text-xs font-black ${m1.badge}">
+                +${fmt(c.diff)} (${c.diffPct.toFixed(1)}%)
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between text-sm font-black text-slate-950">
+              <span class="flex items-center gap-1.5">
+                <i class="w-2.5 h-2.5 rounded-full ${m1.dot}"></i>${c.c1.name}
+              </span>
+              <span class="tabular-nums">${fmt(c.c1.votes)} <span class="text-xs font-extrabold ${m1.text}">(${p1}%)</span></span>
+            </div>
+
+            <div class="flex items-center justify-between text-sm font-bold text-slate-700 mt-0.5">
+              <span class="flex items-center gap-1.5">
+                <i class="w-2.5 h-2.5 rounded-full ${m2.dot}"></i>${c.c2.name}
+              </span>
+              <span class="tabular-nums">${fmt(c.c2.votes)} <span class="text-xs text-slate-600">(${p2}%)</span></span>
+            </div>
+
+            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden flex mt-1.5">
+              <div style="width:${p1}%; background:${m1.hex}"></div>
+              <div style="width:${p2}%; background:${m2.hex}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTable() {
+      let list = [...ANALYZED_ALL];
+      if (currentFilter === 'key') list = list.filter(c => c.isKey);
+
+      if (currentSort === 'votes') list.sort((a, b) => b.c1.votes - a.c1.votes);
+      else if (currentSort === 'margin') list.sort((a, b) => a.diffPct - b.diffPct);
+      else list.sort((a, b) => a.geoIdx - b.geoIdx);
+
+      const tbody = document.getElementById('election-table-body');
+      tbody.innerHTML = list.map((c, idx) => {
+        const m1 = PARTY_META[c.c1.party] || PARTY_META.OTH;
+        const m2 = PARTY_META[c.c2.party] || PARTY_META.OTH;
+        const p1 = ((c.c1.votes / c.total) * 100).toFixed(2);
+        const p2 = ((c.c2.votes / c.total) * 100).toFixed(2);
+
+        let c3Html = '<span class="text-slate-400">-</span>';
+        if (c.c3) {
+          const m3 = PARTY_META[c.c3.party] || PARTY_META.OTH;
+          const shortName = c.c3.name.length > 6 ? c.c3.name.slice(0, 6) + '…' : c.c3.name;
+          c3Html = `<span class="inline-flex items-center gap-1 text-slate-800 text-xs font-semibold"><i class="w-2 h-2 rounded-full ${m3.dot}"></i>${shortName} (${fmt(c.c3.votes)})</span>`;
+        }
+
+        return `
+          <tr id="row-${c.name}" class="${m1.rowBg} transition-colors">
+            <td class="text-center font-bold text-slate-600">${idx + 1}</td>
+            <td class="font-black text-slate-950 text-base">
+              ${c.name}
+              ${c.isKey ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-xs font-extrabold">大縣市</span>' : ''}
+            </td>
+            <td><span class="px-2 py-0.5 rounded text-xs font-black ${m1.badge}">${m1.short}</span></td>
+            <td class="font-black text-base ${m1.text}">
+              <span class="inline-flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full ${m1.dot}"></i>${c.c1.name}</span>
+            </td>
+            <td class="text-right font-black text-slate-950 text-base">${fmt(c.c1.votes)}</td>
+            <td class="text-right font-extrabold ${m1.text}">${p1}%</td>
+            <td class="font-bold text-slate-800">
+              <span class="inline-flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-full ${m2.dot}"></i>${c.c2.name} <span class="text-xs text-slate-600">(${m2.short})</span></span>
+            </td>
+            <td class="text-right font-bold text-slate-900">${fmt(c.c2.votes)}</td>
+            <td class="text-right text-slate-700 font-semibold">${p2}%</td>
+            <td>${c3Html}</td>
+            <td class="text-right font-black ${m1.text}">+${fmt(c.diff)}</td>
+            <td class="text-right font-black ${c.diffPct < 3 ? 'text-rose-600' : m1.text}">+${c.diffPct.toFixed(2)}%</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function setTableFilter(f) {
+      currentFilter = f;
+      document.getElementById('tab-key').className = f === 'key'
+        ? 'px-2.5 py-1 rounded font-bold bg-slate-900 text-white'
+        : 'px-2.5 py-1 rounded font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      document.getElementById('tab-all').className = f === 'all'
+        ? 'px-2.5 py-1 rounded font-bold bg-slate-900 text-white'
+        : 'px-2.5 py-1 rounded font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      renderTable();
+    }
+
+    function setTableSort(s) {
+      currentSort = s;
+      ['votes', 'geo', 'margin'].forEach(k => {
+        document.getElementById(`sort-${k}`).className = k === s
+          ? 'px-2.5 py-1 rounded font-bold bg-amber-400 text-slate-950'
+          : 'px-2.5 py-1 rounded font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      renderTable();
+    }
+
+    function highlightRow(name) {
+      let row = document.getElementById(`row-${name}`);
+      if (!row) { setTableFilter('all'); row = document.getElementById(`row-${name}`); }
+      if (row) {
+        row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        row.classList.add('ring-2', 'ring-amber-500');
+        setTimeout(() => row.classList.remove('ring-2', 'ring-amber-500'), 1800);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPartyTotals();
+      colorMap();
+      renderKeyCards();
+      setTableFilter('all');
+      setTableSort('votes');
+    });
+  </script>
+</body>
+</html>
